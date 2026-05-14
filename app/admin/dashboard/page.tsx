@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { FileText, Settings, ImageIcon, MessageSquare, Package, LogOut, UserCheck, Images } from "lucide-react";
+import { FileText, Settings, ImageIcon, MessageSquare, Package, LogOut, UserCheck, ImagePlus } from "lucide-react";
 import { signOut } from "next-auth/react";
 import Link from "next/link";
 
@@ -76,7 +76,7 @@ export default function AdminDashboard() {
     {
       title: "Hero Carousel",
       description: "Manage homepage slideshow",
-      icon: Images,
+      icon: ImagePlus,
       href: "/admin/carousel",
       color: "from-indigo-400 to-indigo-600",
     },
