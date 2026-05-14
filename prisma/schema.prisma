@@ -1,0 +1,152 @@
+generator client {
+    provider = "prisma-client-js"
+    binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x"]
+    output = "/home/ubuntu/tiny_cloud_nursery/nextjs_space/node_modules/.prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model accounts {
+  id                String  @id
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  users             users   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model carousel_images {
+  id        String   @id
+  src       String
+  alt       String
+  order     Int      @default(0)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime
+}
+
+model content {
+  id        String   @id
+  key       String   @unique
+  value     String
+  type      String   @default("text")
+  updatedAt DateTime
+}
+
+model inquiries {
+  id         String   @id
+  parentName String
+  email      String
+  phone      String
+  childName  String?
+  childAge   String?
+  message    String?
+  status     String   @default("new")
+  createdAt  DateTime @default(now())
+}
+
+model registrations {
+  id                     String   @id
+  childName              String
+  childDateOfBirth       String
+  childAddress           String
+  childGender            String?
+  hoursRequired          String
+  motherName             String?
+  fatherName             String?
+  parentRelationship     String?
+  parentPhone1           String
+  parentPhone2           String?
+  parentEmail1           String
+  parentEmail2           String?
+  parentWorkplace        String?
+  emergencyName1         String
+  emergencyRelationship1 String
+  emergencyPhone1        String
+  emergencyEmail1        String?
+  emergencyWorkplace1    String?
+  emergencyWorkNumber1   String?
+  authorizedName         String?
+  authorizedRelationship String?
+  authorizedPhone        String?
+  authorizedEmail        String?
+  authorizedWorkplace    String?
+  authorizedWorkNumber   String?
+  doctorName             String?
+  doctorPhone            String?
+  medicalInfo            String?
+  status                 String   @default("pending")
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime
+}
+
+model services {
+  id          String   @id
+  title       String
+  ageRange    String
+  description String
+  features    String[]
+  icon        String
+  order       Int      @default(0)
+  active      Boolean  @default(true)
+  updatedAt   DateTime
+}
+
+model sessions {
+  id           String   @id
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  users        users    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model settings {
+  id        String   @id
+  key       String   @unique
+  value     String
+  type      String   @default("text")
+  updatedAt DateTime
+}
+
+model site_images {
+  id               String   @id
+  key              String   @unique
+  alt              String
+  cloudStoragePath String
+  isPublic         Boolean  @default(true)
+  uploadedAt       DateTime @default(now())
+}
+
+model users {
+  id            String     @id
+  name          String?
+  email         String     @unique
+  emailVerified DateTime?
+  password      String
+  image         String?
+  role          String     @default("user")
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime
+  accounts      accounts[]
+  sessions      sessions[]
+}
+
+model verification_tokens {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
